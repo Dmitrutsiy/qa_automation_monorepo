@@ -8,3 +8,5 @@ node_modules/
 /playwright/.local-browsers/
 .env
 /playwright/.auth/
+/results.json
+/test-results/
