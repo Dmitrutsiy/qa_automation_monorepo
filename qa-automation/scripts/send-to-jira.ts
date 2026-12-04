@@ -71,5 +71,5 @@ reportFailuresToJira().catch((error) => {
   const message =
     error instanceof Error ? error.message : String(error);
   console.error(`Не получилось отослать на Jira: ${message}`);
-  process.exitCode = 0;
+  process.exitCode = 1;
 });

@@ -81,6 +81,11 @@ jobs:
             -v "$QA_DIR/results.json:/app/results.json" \
             qa-automation-tests
 
+      - name: Install QA dependencies
+        if: failure()
+        working-directory: qa-automation
+        run: npm ci
+
       - name: Report failures to Jira
         if: failure()
         working-directory: qa-automation
