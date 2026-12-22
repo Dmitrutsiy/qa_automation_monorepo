@@ -1,15 +1,24 @@
 import { test, expect } from "@playwright/test";
 import { API_baseURL } from "../data/API_baseURL";
-import { DEFAULT_USER, WRONG_PASSWORD } from "../data/test-user";
+import { WRONG_PASSWORD } from "../data/test-user";
+import { generateTestUser } from "../helpers/testData";
 import { LoginResponseBody, ErrorResponseBody } from "../types/api";
 import { NewRecipePayload, CreateRecipeResponseBody } from "../types/api";
 test.use({ baseURL: API_baseURL });
 let accessToken: string;
 let newRecipe: NewRecipePayload;
-
+let testUser: ReturnType<typeof generateTestUser>;
 test.beforeAll(async ({ request }) => {
+  testUser = generateTestUser({prefix: "api"});
+  const registerResponse = await request.post("auth/register", {
+    data: testUser
+  });
+  expect(registerResponse.status()).toBe(201);
   const response = await request.post("auth/login", {
-    data: DEFAULT_USER,
+    data: {
+      email: testUser.email,
+      password: testUser.password
+    }
   });
   expect(response.ok()).toBeTruthy();
   const loginBody: LoginResponseBody = await response.json();
@@ -40,7 +49,7 @@ test("GET / recipes return list of recipes", async ({ request }) => {
 test("POST /auth/login with wrong pass fails", async ({ request }) => {
   const response = await request.post("auth/login", {
     data: {
-      ...DEFAULT_USER,
+      email: testUser.email,
       password: WRONG_PASSWORD.wrongPassword,
     },
   });

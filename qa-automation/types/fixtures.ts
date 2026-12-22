@@ -14,7 +14,7 @@ export interface TestUser {
   readonly password: string;
 }
 export interface GeneratedTestUser extends TestUser {
-  readonly username: string;
+  readonly name: string;
 }
 export interface WrongPassword {
   readonly wrongPassword: string;
