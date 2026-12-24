@@ -1,16 +1,17 @@
+import { randomUUID } from "node:crypto";
 import { GeneratedTestUser } from "../types/fixtures";
 export function generateTestUser({
   prefix = "user",
-  domain = "gmail.com",
+  domain = "gmail.com"
 }: {
   prefix?: string;
   domain?: string;
 } = {}): GeneratedTestUser {
-  const random = Math.floor(Math.random() * 1000000);
-  const username = `${prefix}_${random}`;
+  const id = randomUUID();
+  const name = `${prefix.slice(0, 7)}_${id.slice(0, 8)}`;
   return {
-    username,
-    email: `${username}@${domain}`,
-    password: "ytkalub712",
+    name,
+    email: `${prefix}_${id}@${domain}`,
+    password: "ytkalub712"
   };
-}
+};
