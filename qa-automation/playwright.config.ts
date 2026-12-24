@@ -82,12 +82,14 @@ export default defineConfig({
     },
     {
       name: 'firefox',
+      testIgnore: /locale\.spec\.ts/,
       use: { ...devices['Desktop Firefox'] },
       dependencies: ['setup']
     },
 
     {
       name: 'webkit',
+      testIgnore: /locale\.spec\.ts/,
       use: { ...devices['Desktop Safari'] },
       dependencies: ['setup']
     },

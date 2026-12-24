@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "report:jira": "tsx --env-file=.env scripts/send-to-jira.ts"
+    "test": "playwright test",
+    "report:jira": "tsx --env-file=.env scripts/send-to-jira.ts",
+    "test:jira": "tsx --env-file=.env scripts/send-to-jira.ts --run-tests"
   },
   "keywords": [],
   "author": "",

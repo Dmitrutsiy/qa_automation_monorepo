@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { API_baseURL } from "../data/API_baseURL";
 import {generateTestUser} from "../helpers/testData";
-import { randomUUID } from "crypto";
+import { uniqueRecipeTitle } from "./helpers/unique-data";
 test.use({ baseURL: API_baseURL });
 let accessToken: string;
 let ingredientId: string;
@@ -21,10 +21,10 @@ test.beforeAll(async ({ request }) => {
   const loginBody = await loginResponse.json();
   accessToken = loginBody.data.accessToken;
 });
-test.beforeEach(async ({ request }) => {
+test.beforeEach(async ({ request }, testInfo) => {
   const response = await request.post("recipes", {
     data: {
-      title: `Duck${randomUUID()}`,
+      title: uniqueRecipeTitle(testInfo.workerIndex),
       description: "tasty recipe",
       category: "Dinner",
       area: "Duckstan",
@@ -51,7 +51,7 @@ test.describe("Скоуп избранных", () => {
         headers: {Authorization: `Bearer ${accessToken}`}
       }
     );
-    expect([500, 400, 404]).toContain(response.status());
+    expect(response.status()).toBe(404);
   });
   test("Удаление рецепта из избранного", async ({request}) => {
     await request.post(`recipes/favorites/${recipeId}`, {
@@ -62,7 +62,7 @@ test.describe("Скоуп избранных", () => {
     });
     expect(response.status()).toBe(204);
   });
-  test("Удаление несуществующего рецепта из избранного", async ({request}) => {
+  test("Удаление рецепта из избранного без токена", async ({request}) => {
     const response = await request.delete("recipes/favorites/171717");
     expect(response.status()).toBe(401);
   });

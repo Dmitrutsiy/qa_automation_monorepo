@@ -50,4 +50,8 @@ test.describe("API авторизации юзера", () => {
     const logoutResponse = await request.post("auth/logout");
     expect(logoutResponse.status()).toBe(204);
   });
+  test("Выход без сессии отклоняется", async ({ request }) => {
+    const response = await request.post("auth/logout");
+    expect(response.status()).toBe(401);
+  });
 });
